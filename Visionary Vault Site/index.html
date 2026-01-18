@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Palmetto Drive Insurance Group</title>
+
+<style>
+  :root {
+    --charcoal: #1b1b1f;
+    --charcoal-light: #26262b;
+    --charcoal-soft: #32323a;
+    --gold: #d4af37;
+    --gold-soft: #e6c76b;
+    --white: #ffffff;
+    --muted: #d4d4d8;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--charcoal);
+    color: var(--white);
+  }
+
+  h1, h2, h3 {
+    color: var(--gold-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  a {
+    color: var(--gold-soft);
+  }
+
+  .page {
+    display: none;
+    padding: 1.5rem 1.25rem 5.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  .section {
+    background: var(--charcoal-light);
+    padding: 1rem 1rem 1.1rem;
+    border-radius: 12px;
+    margin-bottom: 1.4rem;
+    border: 1px solid #3f3f46;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #3f3f46;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 800px) {
+    .grid-2, .grid-3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 0.25rem 0.25rem 0.25rem 0;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #1a1a1a;
+    border: none;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    background: transparent;
+  }
+
+  .btn-ghost {
+    border: none;
+    color: var(--muted);
+    background: transparent;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #3f3f46;
+    background: #27272f;
+    color: var(--white);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  label {
+    font-size: 0.8rem;
+    color: #e4e4e7;
+    margin-bottom: 0.2rem;
+    display: block;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    margin: 0.25rem 0 0.75rem;
+    color: var(--muted);
+  }
+
+  li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* Floating buttons */
+  .floating-buttons {
+    position: fixed;
+    right: 1rem;
+    bottom: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    z-index: 20;
+  }
+
+  .floating-btn {
+    background: var(--gold);
+    color: #111827;
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .floating-btn span.icon {
+    font-size: 1rem;
+  }
+
+  /* Bottom Navigation */
+  .nav-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--charcoal-soft);
+    border-top: 1px solid #3f3f46;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.45rem 0.25rem 0.55rem;
+    z-index: 15;
+  }
+
+  .nav-bottom button {
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    cursor: pointer;
+  }
+
+  .nav-bottom button span.icon {
+    font-size: 1.1rem;
+  }
+
+  .nav-bottom button.active-tab {
+    color: var(--gold-soft);
+  }
+
+  /* Header / brand bar */
+  .top-brand {
+    padding: 0.9rem 1.25rem 0.4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .brand-name {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .brand-name span {
+    color: var(--gold-soft);
+  }
+
+  .brand-sub {
+    font-size: 0.75rem;
+    color: #a1a1aa;
+  }
+
+  /* Footer */
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0.5rem 1.25rem 3.2rem;
+    font-size: 0.7rem;
+    color: #a1a1aa;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .footer-links a {
+    color: #a1a1aa;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold-soft);
+  }
+
+  .legal-note {
+    font-size: 0.7rem;
+    color: #a1a1aa;
+    margin-top: 0.4rem;
+  }
+</style>
+
+<script>
+  function showPage(pageId, tabBtn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+
+    document.querySelectorAll('.nav-bottom button').forEach(b => b.classList.remove('active-tab'));
+    tabBtn.classList.add('active-tab');
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function goToContact() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('insured').classList.add('active');
+    document.querySelectorAll('.nav-bottom button').forEach(b => b.classList.remove('active-tab'));
+    document.getElementById('tab-insured').classList.add('active-tab');
+    const contact = document.getElementById('contact-block');
+    if (contact) {
+      contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+</script>
+</head>
+
+<body>
+
+<div class="top-brand">
+  <div class="logo">
+    <img src="logo.png" alt="Palmetto Drive Insurance Group logo" style="max-width:160px; height:auto; display:block; margin:0 auto 0.5rem;" />
+  </div>
+  <div class="brand-name">Palmetto <span>Drive</span> Insurance Group</div>
+  <div class="brand-sub">Auto insurance • South Carolina • SC License #21755270</div>
+</div>
+
+
+<!-- FLOATING CALL/TEXT BUTTONS -->
+<div class="floating-buttons">
+  <a href="sms:8035297731" class="floating-btn">
+    <span class="icon">💬</span><span>Text Us</span>
+  </a>
+  <a href="tel:8035297731" class="floating-btn">
+    <span class="icon">📞</span><span>Call</span>
+  </a>
+</div>
+
+<!-- PAGE 1 — GET INSURED -->
+<div id="insured" class="page active">
+  <h1>Get Insured</h1>
+  <p>
+    A premium auto insurance experience built around clarity, confidence, and real‑world life.
+    Palmetto Drive Insurance Group serves drivers across Pontiac, Killian, Columbia, and the surrounding South Carolina areas.
+  </p>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>Coverage Designed for Real Life</h2>
+      <span class="tag">Auto • SR‑22 • High‑Risk</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Everyday Drivers</h3>
+        <p>Liability‑only or full coverage for commuters, families, and new drivers who want to stay protected and legal without overpaying.</p>
+      </div>
+      <div>
+        <h3>SR‑22 & High‑Risk</h3>
+        <p>Tickets, accidents, lapses, or license issues — we work with carriers comfortable with tough situations and SR‑22 filings.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Financed & Newer Vehicles</h3>
+        <p>Full coverage options that satisfy lender requirements while keeping your monthly payment as controlled as possible.</p>
+      </div>
+      <div>
+        <h3>Older & Paid‑Off Cars</h3>
+        <p>Smart coverage choices that match the true value of your vehicle, not just a generic template.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Start Your Quote</h2>
+    <p>Share a few details and we’ll follow up with clear options — no pressure, no obligation.</p>
+    <form action="mailto:PalmettoDriveInsuranceGroup@outlook.com" method="post" enctype="text/plain">
+      <label for="q-name">Full name</label>
+      <input id="q-name" type="text" name="Full Name" placeholder="First and last name" required>
+
+      <label for="q-phone">Phone number</label>
+      <input id="q-phone" type="tel" name="Phone" placeholder="Best number to reach you" required>
+
+      <label for="q-zip">ZIP code</label>
+      <input id="q-zip" type="text" name="ZIP" placeholder="e.g. 29223" required>
+
+      <label for="q-vehicle">Vehicle</label>
+      <input id="q-vehicle" type="text" name="Vehicle" placeholder="Year, make, model (e.g. 2015 Toyota Camry)">
+
+      <label for="q-sr22">Do you need SR‑22?</label>
+      <select id="q-sr22" name="SR-22 Needed">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+        <option value="unsure">Not sure</option>
+      </select>
+
+      <label for="q-notes">Anything we should know?</label>
+      <textarea id="q-notes" name="Notes" placeholder="Tickets, accidents, lapse in coverage, new job, new city, etc."></textarea>
+
+      <button type="submit" class="btn btn-gold" style="width:100%;">Submit Quote Request</button>
+    </form>
+    <p class="legal-note">
+      This form sends directly to PalmettoDriveInsuranceGroup@outlook.com. Submitting this form does not bind or guarantee coverage.
+    </p>
+  </div>
+
+  <div class="section" id="contact-block">
+    <h2>Contact & Service Area</h2>
+    <p>Serving drivers in Pontiac, Killian, Columbia, and surrounding South Carolina communities.</p>
+    <div class="grid-2">
+      <div>
+        <h3>Contact</h3>
+        <p><strong>Call:</strong> <a href="tel:8035297731">803‑529‑7731</a></p>
+        <p><strong>Text:</strong> <a href="sms:8035297731">Text 803‑529‑7731</a></p>
+        <p><strong>Email:</strong> <a href="mailto:PalmettoDriveInsuranceGroup@outlook.com">PalmettoDriveInsuranceGroup@outlook.com</a></p>
+      </div>
+      <div>
+        <h3>Business Hours</h3>
+        <p>Monday – Friday: 9:00 AM – 6:00 PM</p>
+        <p>Saturday: By appointment</p>
+        <p>Sunday: Closed</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Make a Payment & File a Claim</h2>
+    <p>For active policyholders, payments and claims are typically handled directly through your carrier.</p>
+    <div class="grid-2">
+      <div>
+        <h3>Make a Payment</h3>
+        <p>Use your carrier’s online portal or phone number listed on your ID card. If you’re unsure, reach out and we’ll guide you.</p>
+        <a href="tel:8035297731" class="btn btn-outline">Call for Payment Help</a>
+      </div>
+      <div>
+        <h3>File a Claim</h3>
+        <p>If you’ve had an accident or loss, contact your carrier’s claims line first, then let us know so we can support you.</p>
+        <a href="mailto:PalmettoDriveInsuranceGroup@outlook.com?subject=Claim Support" class="btn btn-outline">Email for Claim Support
